@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeDrive | Premium Car Rental</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-premium">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-speedometer2 text-gold me-2"></i>
+                Luxe<span class="text-gold">Drive</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#rent-section" onclick="showSection('rent')">Rent a Car</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#return-section" onclick="showSection('return')">Return a Car</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section d-flex align-items-center">
+        <div class="container text-center">
+            <h1 class="display-3 hero-title fade-in-up">Experience the <span class="text-gold">Extraordinary</span></h1>
+            <p class="lead hero-subtitle fade-in-up delay-1">Premium fleet. Unmatched comfort. Your journey begins here.
+            </p>
+            <a href="#rent-section" class="btn btn-gold btn-lg mt-4 fade-in-up delay-2 shadow-lg">View Fleet</a>
+        </div>
+        <div class="hero-overlay"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container py-5" id="rent-section">
+
+        <!-- Section Header -->
+        <div class="row mb-5 text-center">
+            <div class="col-12">
+                <h6 class="text-gold text-uppercase letter-spacing-2">The Collection</h6>
+                <h2 class="display-5 fw-bold">Choose Your Drive</h2>
+                <div class="separator mx-auto mt-3"></div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Left Side: Car List (Initially Full Width) -->
+            <div class="col-12" id="car-list-column">
+                <div id="car-list" class="row g-4">
+                    <!-- Dynamic Car Cards will be injected here -->
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-gold" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Sticky Details Panel (Initially Hidden) -->
+            <div class="col-lg-5 d-none" id="selection-panel-column">
+                <div class="sticky-top" style="top: 100px; z-index: 100;">
+
+                    <!-- Car Preview Card -->
+                    <div class="card premium-card border-0 shadow-lg" id="selection-panel">
+                        <!-- Close Button -->
+                        <div class="card-header bg-transparent border-0 d-flex justify-content-end p-2 pb-0">
+                            <button type="button" class="btn-close btn-close-white" aria-label="Close"
+                                onclick="closeSelection()"></button>
+                        </div>
+
+                        <!-- Carousel -->
+                        <div id="carCarousel" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators" id="carousel-indicators">
+                                <button type="button" data-bs-target="#carCarousel" data-bs-slide-to="0"
+                                    class="active"></button>
+                            </div>
+                            <div class="carousel-inner rounded-top-0" id="carousel-images">
+                                <!-- Default Placeholder (Shouldn't see this often now) -->
+                                <div class="carousel-item active">
+                                    <div class="d-flex align-items-center justify-content-center bg-dark"
+                                        style="height:350px;">
+                                        <span class="text-secondary">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carCarousel"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carCarousel"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+
+                        <!-- Details & Form -->
+                        <div class="card-body p-4 pt-2">
+                            <h3 class="card-title fw-bold mb-1" id="c-brand-model">Welcome</h3>
+                            <p class="text-gold fs-5 mb-3" id="c-price">Select a vehicle to begin</p>
+
+                            <hr class="border-secondary opacity-25 my-4">
+
+                            <!-- Using fieldset for better disabled state control -->
+                            <form id="rent-form">
+                                <input type="hidden" id="selected-car-id">
+
+                                <fieldset id="rent-fieldset" disabled>
+                                    <div class="form-floating mb-3">
+                                        <input type="text" class="form-control bg-dark text-white border-secondary"
+                                            id="customerName" placeholder="John Doe" required>
+                                        <label for="customerName" class="text-secondary">Your Full Name</label>
+                                    </div>
+
+                                    <div class="form-floating mb-4">
+                                        <input type="number" class="form-control bg-dark text-white border-secondary"
+                                            id="rentalDays" placeholder="3" min="1" value="1" required>
+                                        <label for="rentalDays" class="text-secondary">Number of Days</label>
+                                    </div>
+
+                                    <div
+                                        class="d-flex justify-content-between align-items-center mb-4 p-3 bg-dark-subtle rounded-3">
+                                        <span class="text-secondary">Total Estimate</span>
+                                        <span class="fs-4 fw-bold text-white" id="total-price-display">₹ 0</span>
+                                    </div>
+
+                                    <button type="submit"
+                                        class="btn btn-gold w-100 py-3 fw-bold letter-spacing-1 shadow-gold">
+                                        CONFIRM RENTAL
+                                    </button>
+                                </fieldset>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Return Section (Hidden by default) -->
+    <section id="return-section" class="container py-5 d-none">
+        <div class="row justify-content-center">
+            <div class="col-md-6 pt-5" id="return-form-card">
+                <div class="card premium-card border-0 shadow-lg p-4 mt-5">
+                    <h3 class="text-center mb-4 fw-bold">Return Vehicle</h3>
+                    <p class="text-center text-secondary mb-4">Enter the Car ID to process the return.</p>
+
+                    <div class="input-group mb-3">
+                        <span class="input-group-text bg-dark border-secondary text-gold"><i
+                                class="bi bi-car-front-fill"></i></span>
+                        <input type="text" id="return-car-id" class="form-control bg-dark text-white border-secondary"
+                            placeholder="e.g. C001">
+                    </div>
+
+                    <button onclick="handleReturn()" class="btn btn-outline-gold w-100 py-2">Process Return</button>
+
+                    <div id="return-message" class="mt-3 text-center"></div>
+                </div>
+
+                <!-- List of Rented Cars -->
+                <div class="mt-5">
+                    <h5 class="text-secondary text-center mb-3">Currently Rented Vehicles</h5>
+                    <div class="row g-3" id="rented-car-list">
+                        <!-- Rented cars injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-center py-5 mt-5 border-top border-secondary border-opacity-25 opacity-75">
+        <div class="container">
+            <h4 class="fw-bold mb-3">Luxe<span class="text-gold">Drive</span></h4>
+            <p class="text-secondary small mb-4">&copy; 2026 Premium Car Rental Services. All rights reserved.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <i class="bi bi-instagram hover-gold cursor-pointer"></i>
+                <i class="bi bi-twitter-x hover-gold cursor-pointer"></i>
+                <i class="bi bi-facebook hover-gold cursor-pointer"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast align-items-center text-bg-gold border-0" role="alert" aria-live="assertive"
+            aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-bold" id="toast-body-text">
+                    Notification
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- App Logic -->
+    <script type="module" src="script.js?v=3.1"></script>
+</body>
+
+</html>
